@@ -1,5 +1,6 @@
-package global
+package constants
 
 const (
-	TenantCtxKey = "TenantKey"
+	TableConfigBasePath = "/app/config/sql_conf.sql"
+	TenantCtxKey        = "TenantKey"
 )

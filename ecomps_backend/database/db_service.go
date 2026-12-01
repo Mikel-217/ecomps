@@ -7,7 +7,7 @@ import (
 	"ecomps.boobles.cloud/mango/global"
 )
 
-// Use this to execute sql Statements
+// Use this to execute sql Statements (INSERT, UPDATE and DELETE)
 func (d *DbService) ExecSqlStatment(ctx context.Context, query string, args []any) (int64, error) {
 
 	result, err := d.handler.dbConn.ExecContext(ctx, query, args...)
@@ -40,6 +40,7 @@ func (d *DbService) QueryOne[T any](ctx context.Context, query string, args []an
 
 // Gets many items from the database
 // TODO: implement this a different way!
+// - Add only getting wanted items!
 func (d *DbService) QueryMany[T any](ctx context.Context, query string, args []any) ([]T, error) {
 
 	var tmp T
@@ -86,4 +87,16 @@ func (d *DbService) QueryMany[T any](ctx context.Context, query string, args []a
 	}
 
 	return results, nil
+}
+
+// TODO: Implement meee
+// - Show how many querys are failing / waiting there
+// - Show the count of failed connection
+func (d *DbService) CheckHealth(ctx context.Context) error {
+
+	if err := d.handler.dbConn.PingContext(ctx); err != nil {
+		return err
+	}
+
+	return nil
 }
